@@ -47,6 +47,11 @@
 
   --shadow:0 18px 40px -18px rgba(70,52,25,.45);
   --shadow-sm:0 8px 18px -10px rgba(70,52,25,.5);
+
+  /* glassmorphism */
+  --glass-blur:blur(15px) saturate(1.5);
+  --glass-edge:1px solid rgba(255,255,255,.55);
+  --glass-sheen:inset 0 1px 0 rgba(255,255,255,.65);
 }
 
 *{box-sizing:border-box}
@@ -103,12 +108,15 @@ body{
 
 .about-btn{
   font-family:'Caveat',cursive;font-size:20px;color:var(--ink);
-  background:rgba(255,255,255,.5);border:2px solid var(--line);
-  border-radius:30px;padding:4px 16px 6px;cursor:pointer;
-  box-shadow:var(--shadow-sm);transition:transform .15s, background .2s;
+  background:rgba(255,255,255,.3);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:var(--glass-edge);
+  border-radius:30px;padding:5px 18px 7px;cursor:pointer;
+  box-shadow:0 8px 20px -10px rgba(70,52,25,.5), var(--glass-sheen);
+  transition:transform .15s, background .2s;
   white-space:nowrap;
 }
-.about-btn:hover{transform:translateY(-2px) rotate(-1deg);background:#fff}
+.about-btn:hover{transform:translateY(-2px) rotate(-1deg);background:rgba(255,255,255,.52)}
 .about-btn:focus-visible{outline:3px solid var(--c-inzicht);outline-offset:2px}
 
 /* ───────────────────────── stage ───────────────────────── */
@@ -152,8 +160,10 @@ body{
 .kind .name-tag{
   position:absolute;left:50%;bottom:-7%;transform:translateX(-50%) rotate(-2deg);
   font-family:'Caveat',cursive;font-size:5.2cqw;line-height:1;color:var(--ink);
-  background:#fff8ea;border:2px solid var(--line);border-radius:8px;
-  padding:1px 12px 3px;white-space:nowrap;box-shadow:var(--shadow-sm);
+  background:rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(9px) saturate(1.4);backdrop-filter:blur(9px) saturate(1.4);
+  border:var(--glass-edge);border-radius:10px;
+  padding:2px 13px 4px;white-space:nowrap;box-shadow:var(--shadow-sm), var(--glass-sheen);
   opacity:0;
 }
 
@@ -199,10 +209,10 @@ body{
 /* ───────────────────────── voortgangspaneel ───────────────────────── */
 .panel{
   position:fixed;top:16px;right:16px;z-index:20;width:min(86vw,272px);
-  background:rgba(255,251,242,.92);
-  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
-  border:2px solid var(--line);border-radius:16px;
-  box-shadow:var(--shadow);overflow:hidden;
+  background:rgba(255,252,245,.62);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  border:var(--glass-edge);border-radius:18px;
+  box-shadow:var(--shadow), var(--glass-sheen);overflow:hidden;
 }
 .panel h2{
   margin:0;padding:13px 16px 9px;
@@ -248,8 +258,10 @@ body{
 
 .panel-toggle{
   display:none;position:fixed;top:16px;right:16px;z-index:21;
-  width:50px;height:50px;border-radius:14px;border:2px solid var(--line);
-  background:rgba(255,251,242,.95);box-shadow:var(--shadow);cursor:pointer;
+  width:54px;height:54px;border-radius:16px;border:var(--glass-edge);
+  background:rgba(255,252,245,.55);
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  box-shadow:0 10px 24px -10px rgba(70,52,25,.55), var(--glass-sheen);cursor:pointer;
   align-items:center;justify-content:center;font-family:'Caveat';font-size:13px;color:var(--ink)}
 .panel-toggle b{font-size:16px}
 
@@ -274,13 +286,15 @@ body.pending .sketch{opacity:0}
 .overlay{
   position:fixed;inset:0;z-index:40;display:none;place-items:center;
   padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
-  background:rgba(54,40,20,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  background:rgba(54,40,20,.4);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
 }
 .overlay.open{display:grid}
 .modal{
   position:relative;width:min(680px,100%);max-height:90svh;overflow:auto;
-  background:#fffdf7;border-radius:22px;box-shadow:0 30px 70px -20px rgba(50,34,10,.6);
-  border:2px solid var(--line);
+  background:rgba(255,253,247,.82);
+  -webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4);
+  border-radius:22px;box-shadow:0 30px 70px -20px rgba(50,34,10,.6), var(--glass-sheen);
+  border:var(--glass-edge);
   /* kleurplaat-rand: zachte lijntekening-iconen langs de bovenrand */
 }
 .modal::-webkit-scrollbar{width:10px}
@@ -288,8 +302,7 @@ body.pending .sketch{opacity:0}
 
 .m-head{
   position:relative;padding:22px 26px 16px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, #fffdf7), #fffdf7);
+  background:linear-gradient(180deg, color-mix(in srgb, var(--c) 24%, transparent), transparent);
   border-bottom:2px dashed var(--line);
   overflow:hidden;
 }
@@ -330,8 +343,10 @@ body.pending .sketch{opacity:0}
 .m-evidence{display:flex;gap:11px;flex-wrap:wrap;margin:0 0 6px}
 .evi{
   display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);
-  background:#fff;border:1.5px solid var(--line);border-radius:13px;
-  padding:8px 13px 8px 9px;box-shadow:var(--shadow-sm);
+  background:rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+  border:var(--glass-edge);border-radius:13px;
+  padding:8px 13px 8px 9px;box-shadow:var(--shadow-sm), var(--glass-sheen);
   transition:transform .14s, box-shadow .14s;font-size:13px;line-height:1.15;
 }
 .evi:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 12px 22px -10px rgba(70,52,25,.5)}
@@ -347,34 +362,42 @@ body.pending .sketch{opacity:0}
 
 .m-foot{
   position:sticky;bottom:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-  padding:14px 26px;background:linear-gradient(0deg,#fffdf7 70%,transparent);
+  padding:14px 26px;background:linear-gradient(0deg,rgba(255,253,247,.9) 72%,transparent);
   border-top:1.5px solid var(--line)}
 .btn{
   font-family:'Inter';font-size:14.5px;font-weight:600;cursor:pointer;border:none;
   border-radius:30px;padding:11px 20px;display:inline-flex;align-items:center;gap:8px;
   transition:transform .14s, box-shadow .14s, background .2s}
-.btn-primary{background:var(--c);color:#fff;box-shadow:0 8px 16px -6px color-mix(in srgb,var(--c) 80%,#000)}
+.btn-primary{background:var(--c);color:#fff;
+  box-shadow:0 8px 16px -6px color-mix(in srgb,var(--c) 80%,#000), inset 0 1px 0 rgba(255,255,255,.35)}
 .btn-primary:hover{transform:translateY(-2px)}
 .btn-primary.is-on{background:var(--c-buiten)}
-.btn-ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line)}
-.btn-ghost:hover{background:rgba(0,0,0,.04);color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+  color:var(--ink-soft);border:var(--glass-edge)}
+.btn-ghost:hover{background:rgba(255,255,255,.5);color:var(--ink)}
 .btn:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 .m-foot .spacer{flex:1}
 .m-nav{display:flex;gap:6px}
-.m-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);
-  background:#fff;cursor:pointer;color:var(--ink);display:grid;place-items:center;transition:transform .14s,background .15s}
-.m-nav button:hover{transform:translateY(-2px);background:#fff8ea}
+.m-nav button{width:40px;height:40px;border-radius:50%;border:var(--glass-edge);
+  background:rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+  box-shadow:var(--glass-sheen);
+  cursor:pointer;color:var(--ink);display:grid;place-items:center;transition:transform .14s,background .15s}
+.m-nav button:hover{transform:translateY(-2px);background:rgba(255,255,255,.65)}
 .m-nav button:disabled{opacity:.35;cursor:default;transform:none}
 
 .closeX{position:absolute;top:12px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;
-  border:1.5px solid var(--line);background:rgba(255,255,255,.8);cursor:pointer;
+  border:var(--glass-edge);background:rgba(255,255,255,.4);
+  -webkit-backdrop-filter:blur(10px) saturate(1.3);backdrop-filter:blur(10px) saturate(1.3);
+  box-shadow:var(--glass-sheen);cursor:pointer;
   font-size:22px;line-height:1;color:var(--ink-soft);display:grid;place-items:center;
   transition:transform .14s, background .15s}
-.closeX:hover{transform:rotate(90deg);background:#fff;color:var(--ink)}
+.closeX:hover{transform:rotate(90deg);background:rgba(255,255,255,.65);color:var(--ink)}
 
 /* ───────────────────────── ABOUT / kleurplaat-pop-up ───────────────────────── */
 .about-modal .m-head{
-  background:linear-gradient(180deg,#fef3df,#fffdf7);
+  background:linear-gradient(180deg,rgba(254,243,223,.65),transparent);
   border-bottom:2px dashed var(--line)}
 .colorbook{
   position:absolute;inset:0;opacity:.22;pointer-events:none;color:#c9a24a;
